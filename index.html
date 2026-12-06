@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard Pesakit Klinik Kesihatan</title>
+<style>
+:root{--bg:#f3f6f5;--sf:#fff;--tx:#14302c;--mu:#5d7570;--bd:#d9e3e0;--ac:#0f7b6c;--ac2:#d8efea;--r:#c62828;--y:#d99a00;--g:#2e8b57;--w:#8a99a6;--c1:#0f7b6c;--c2:#3f6fd1;--c3:#d9822b;--c4:#9b4fb5;--c5:#c8486b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a18;--sf:#152623;--tx:#e4f0ed;--mu:#93aba6;--bd:#27403b;--ac:#3cc2ad;--ac2:#173d37;--r:#ef6a6a;--y:#f0b93a;--g:#4fc283;--w:#9db0bd;--c1:#3cc2ad;--c2:#7b9cf0;--c3:#f0a35a;--c4:#c58be0;--c5:#ee7f9f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a18;--sf:#152623;--tx:#e4f0ed;--mu:#93aba6;--bd:#27403b;--ac:#3cc2ad;--ac2:#173d37;--r:#ef6a6a;--y:#f0b93a;--g:#4fc283;--w:#9db0bd;--c1:#3cc2ad;--c2:#7b9cf0;--c3:#f0a35a;--c4:#c58be0;--c5:#ee7f9f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.app{display:flex;min-height:100vh}
+nav{width:210px;flex:none;background:var(--sf);border-right:1px solid var(--bd);padding:18px 12px;position:sticky;top:0;height:100vh;align-self:flex-start}
+nav h1{font-size:1rem;margin:0 8px 16px;line-height:1.3}
+nav a{display:block;padding:9px 12px;border-radius:8px;color:var(--mu);text-decoration:none;margin-bottom:3px}
+nav a:hover{background:var(--bg)}
+nav a.on{background:var(--ac2);color:var(--ac);font-weight:600}
+nav a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{flex:1;min-width:0;padding:20px 20px 40px;max-width:1100px}
+h2.pt{font-size:1.45rem;margin:0 0 2px}
+.sub{color:var(--mu);margin:0 0 16px}
+.panel{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px 16px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:16px}
+.filters label{display:flex;flex-direction:column;font-size:.78rem;color:var(--mu);gap:3px}
+select,input,button{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;min-width:130px}
+button{cursor:pointer;background:var(--ac);color:#fff;border-color:var(--ac);min-width:0;padding:6px 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi b{display:block;font-size:1.6rem;line-height:1.2}
+.kpi span{color:var(--mu);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:16px}
+.full{grid-column:1/-1}
+h3{font-size:.98rem;margin:0 0 12px}
+.page[hidden]{display:none}
+.row{display:grid;grid-template-columns:140px 1fr 80px;gap:8px;align-items:center;margin:8px 0;font-size:.88rem}
+.row .t{height:14px;background:var(--bg);border-radius:7px;overflow:hidden;display:flex}
+.row .t i{display:block;height:100%}
+.row .n{text-align:right;color:var(--mu)}
+.cols{display:flex;align-items:flex-end;gap:6px;height:190px;border-bottom:1px solid var(--bd)}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.col i{display:block;width:100%;min-height:1px}
+.col i:first-of-type{border-radius:4px 4px 0 0}
+.col em{font-style:normal;font-size:.72rem;color:var(--mu)}
+.axis{display:flex;gap:6px}
+.axis span{flex:1;text-align:center;font-size:.68rem;color:var(--mu);padding-top:4px;min-width:0;overflow:hidden;white-space:nowrap}
+.donut{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.donut svg{width:170px;height:170px;flex:none}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--mu);margin-top:8px}
+.lg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.dl div{margin:5px 0;font-size:.88rem}
+svg text{fill:var(--mu);font-size:11px}
+.tw{overflow:auto;max-height:400px}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{position:sticky;top:0;background:var(--sf);color:var(--mu)}
+td.c{text-align:right}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.76rem;font-weight:600;color:#fff}
+.empty{padding:22px;text-align:center;color:var(--mu)}
+nav a{transition:background .2s ease,color .2s ease}
+select,input,button{transition:border-color .2s ease,background .2s ease}
+.page:not([hidden]){animation:pgin .35s ease-out}
+.row .t i{transform-origin:left;animation:growx .6s cubic-bezier(.2,.7,.2,1) both}
+.col i{transform-origin:bottom;animation:growy .6s cubic-bezier(.2,.7,.2,1) both}
+.donut svg circle{animation:fadein .7s ease both}
+svg polyline,svg polygon{animation:fadein .7s ease both}
+@keyframes pgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:760px){
+ .app{flex-direction:column}
+ nav{width:100%;height:auto;position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--bd)}
+ nav h1{display:none}
+ nav a{white-space:nowrap;margin:0}
+ main{padding:14px 12px 32px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .row{grid-template-columns:100px 1fr 70px}
+}
+.vt{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-bottom:12px;font-size:.8rem;color:var(--mu)}
+.vt button{background:var(--sf);color:var(--tx);border-color:var(--bd);padding:5px 12px}
+.vt button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ftog{display:none}
+@media (max-width:760px){.vt{display:none}.ftog{display:block;width:100%}.filters.closed>:not(.ftog){display:none}.filters label{flex:1 1 45%}.filters select,.filters input{width:100%;min-width:0}}
+body.mv{background:#c9d4d1}
+body.mv .app{max-width:420px;margin:16px auto;flex-direction:column;min-height:0;border:1px solid var(--bd);border-radius:22px;background:var(--bg);box-shadow:0 10px 36px rgba(0,0,0,.18);transition:max-width .3s ease}
+body.mv nav{width:100%;height:auto;position:static;display:flex;gap:4px;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--bd);border-radius:22px 22px 0 0}
+body.mv nav h1{display:none}
+body.mv nav a{white-space:nowrap;margin:0}
+body.mv main{padding:14px 12px 28px}
+body.mv .grid{grid-template-columns:minmax(0,1fr)}
+body.mv .row{grid-template-columns:100px 1fr 70px}
+body.mv .ftog{display:block;width:100%}
+body.mv .filters.closed>:not(.ftog){display:none}
+body.mv .filters label{flex:1 1 45%}
+body.mv .filters select,body.mv .filters input{width:100%;min-width:0}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Menu utama">
+  <h1>Klinik Kesihatan<br><small style="color:var(--mu);font-weight:400">Dashboard pesakit</small></h1>
+  <a href="#ringkasan">Home</a>
+  <a href="#lawatan">Jenis Lawatan</a>
+  <a href="#doktor">Doktor</a>
+  <a href="#triage">Triage</a>
+  <a href="#kos">Kos</a>
+</nav>
+<main>
+  <div class="vt" role="group" aria-label="Paparan">Paparan:<button type="button" data-v="d" class="on">Desktop</button><button type="button" data-v="m">Mobile</button></div>
+  <div class="panel filters closed" id="filters">
+    <button type="button" class="ftog" id="ftog">Tunjuk penapis</button>
+    <label>Diagnosis<select id="fDx"></select></label>
+    <label>Triage<select id="fTr"></select></label>
+    <label>Jenis lawatan<select id="fVt"></select></label>
+    <label>Doktor<select id="fDr"></select></label>
+    <label>Dari<input type="date" id="fFrom" value="2026-10-01"></label>
+    <label>Hingga<input type="date" id="fTo" value="2026-11-30"></label>
+    <button id="reset" type="button">Set semula</button>
+  </div>
+
+  <section class="page" id="p-ringkasan">
+    <h2 class="pt">Home</h2><p class="sub">Gambaran keseluruhan 70 rekod pesakit (data dummy)</p>
+    <div class="kpis">
+      <div class="panel kpi"><b id="kN">0</b><span>Jumlah pesakit</span></div>
+      <div class="panel kpi"><b id="kC">RM 0</b><span>Jumlah kos</span></div>
+      <div class="panel kpi"><b id="kA">RM 0</b><span>Purata kos setiap pesakit</span></div>
+      <div class="panel kpi"><b id="kR">0</b><span>Kes triage merah</span></div>
+    </div>
+    <div class="grid">
+      <div class="panel full"><h3>Pesakit mengikut minggu</h3><div id="g-wk"></div></div>
+      <div class="panel full"><h3>Diagnosis teratas</h3><div id="g-dx"></div></div>
+    </div>
+    <div class="panel"><h3>Senarai pesakit <span id="cnt" style="color:var(--mu);font-weight:400"></span></h3>
+      <div class="tw"><table><thead><tr><th>Tarikh</th><th>ID</th><th>Nama</th><th>Umur</th><th>Diagnosis</th><th>Doktor</th><th>Jenis lawatan</th><th>Triage</th><th class="c">Kos (RM)</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+  </section>
+
+  <section class="page" id="p-lawatan" hidden>
+    <h2 class="pt">Jenis Lawatan</h2><p class="sub">Pecahan pesakit mengikut jenis lawatan</p>
+    <div class="grid">
+      <div class="panel"><h3>Kadar setiap jenis lawatan</h3><div id="g-vt-donut"></div></div>
+      <div class="panel"><h3>Jumlah pesakit setiap jenis</h3><div id="g-vt-bar"></div></div>
+      <div class="panel full"><h3>Jenis lawatan mengikut triage</h3><div id="g-vt-tr"></div></div>
+      <div class="panel full"><h3>Trend mingguan lawatan</h3><div id="g-vt-wk"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="p-doktor" hidden>
+    <h2 class="pt">Doktor</h2><p class="sub">Beban kerja dan kos mengikut doktor</p>
+    <div class="grid">
+      <div class="panel"><h3>Jumlah pesakit setiap doktor</h3><div id="g-dr-n"></div></div>
+      <div class="panel"><h3>Jumlah kos setiap doktor</h3><div id="g-dr-c"></div></div>
+      <div class="panel full"><h3>Doktor mengikut triage</h3><div id="g-dr-tr"></div></div>
+      <div class="panel full"><h3>Doktor mengikut jenis lawatan</h3><div id="g-dr-vt"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="p-triage" hidden>
+    <h2 class="pt">Triage</h2><p class="sub">Tahap kecemasan pesakit</p>
+    <div class="grid">
+      <div class="panel"><h3>Taburan triage</h3><div id="g-tr-donut"></div></div>
+      <div class="panel"><h3>Purata kos mengikut triage</h3><div id="g-tr-cost"></div></div>
+      <div class="panel full"><h3>Triage mengikut minggu</h3><div id="g-tr-wk"></div></div>
+      <div class="panel full"><h3>Triage mengikut diagnosis</h3><div id="g-tr-dx"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="p-kos" hidden>
+    <h2 class="pt">Kos</h2><p class="sub">Perbelanjaan rawatan dalam Ringgit Malaysia</p>
+    <div class="kpis">
+      <div class="panel kpi"><b id="cT">RM 0</b><span>Jumlah kos</span></div>
+      <div class="panel kpi"><b id="cA">RM 0</b><span>Purata setiap pesakit</span></div>
+      <div class="panel kpi"><b id="cM">RM 0</b><span>Kos tertinggi</span></div>
+    </div>
+    <div class="grid">
+      <div class="panel full"><h3>Kos mengikut minggu</h3><div id="g-c-wk"></div></div>
+      <div class="panel"><h3>Kos mengikut jenis lawatan</h3><div id="g-c-vt"></div></div>
+      <div class="panel"><h3>Kos mengikut diagnosis</h3><div id="g-c-dx"></div></div>
+      <div class="panel full"><h3>Taburan kos setiap pesakit</h3><div id="g-c-hist"></div></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+(function(){
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var R=rng(2026);
+function pick(a){return a[Math.floor(R()*a.length)]}
+var first=["Ahmad","Siti","Muhammad","Nur","Lim","Tan","Raj","Kumar","Fatimah","Aisyah","Hafiz","Farah","Wei","Mei","Priya","Arun","Zul","Aina","Danial","Sarah","Ismail","Hana","Chong","Devi","Faiz","Balqis","Ravi","Alia","Syafiq","Nabila"];
+var last=["bin Abdullah","binti Hassan","bin Ismail","binti Yusof","Wong","Lee","a/l Muthu","a/p Selvam","bin Omar","binti Rahman","Tan","Chan","Singh","bin Ali","binti Aziz"];
+var DX=[["Demam","Hijau",40,18],["Selsema & batuk","Hijau",30,15],["Hipertensi","Kuning",70,22],["Diabetes melitus","Kuning",90,25],["Asma","Kuning",60,20],["Denggi","Kuning",150,35],["Gastroenteritis","Hijau",50,16],["Sakit belakang","Hijau",45,14],["Jangkitan saluran kencing","Hijau",55,18],["Sakit dada","Merah",300,60],["Kecederaan kemalangan","Merah",350,70]];
+var VT=[["Konsultasi baru",1],["Susulan",.7],["Kecemasan",3],["Vaksinasi",.9],["Pemeriksaan kesihatan",1.6]];
+var DR=["Dr. Aminah Rahman","Dr. Wong Kah Meng","Dr. Suresh Kumar","Dr. Nurul Huda","Dr. Hafiz Ismail"];
+var TRS=["Merah","Kuning","Hijau","Putih"];
+var VN=VT.map(function(v){return v[0]});
+var rows=[],start=Date.UTC(2026,9,1);
+for(var i=0;i<70;i++){
+  var d=DX[Math.floor(R()*DX.length)],v;
+  if(d[1]==="Merah"){v=VT[2]}else{do{v=VT[Math.floor(R()*VT.length)]}while(v[0]==="Kecemasan")}
+  var tr=d[1];if(tr==="Hijau"&&R()<.08)tr="Putih";
+  var cost=Math.round((d[2]+R()*d[3]*3)*v[1]/5)*5;
+  var dt=new Date(start+Math.floor(R()*61)*864e5).toISOString().slice(0,10);
+  rows.push({id:"P"+String(i+1).padStart(3,"0"),date:dt,name:pick(first)+" "+pick(last),age:Math.floor(3+R()*80),dx:d[0],dr:DR[Math.floor(R()*5)],vt:v[0],tr:tr,cost:cost});
+}
+rows.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.id<b.id?-1:1});
+var TC={Merah:"var(--r)",Kuning:"var(--y)",Hijau:"var(--g)",Putih:"var(--w)"};
+var PAL=["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)"];
+var $=function(i){return document.getElementById(i)};
+function opts(el,label,arr){el.innerHTML='<option value="">'+label+'</option>'+arr.map(function(x){return'<option>'+x+'</option>'}).join("")}
+opts($("fDx"),"Semua diagnosis",DX.map(function(x){return x[0]}).sort());
+opts($("fTr"),"Semua triage",TRS);opts($("fVt"),"Semua jenis",VN);opts($("fDr"),"Semua doktor",DR);
+function rm(n){return"RM "+Math.round(n).toLocaleString("ms-MY")}
+function sum(l,f){return l.reduce(function(s,r){return s+f(r)},0)}
+function group(L,key,names){return names.map(function(n){var g=L.filter(function(r){return r[key]===n});return{n:n,list:g,c:g.length,cost:sum(g,function(r){return r.cost})}})}
+function wkStart(s){var d=new Date(s+"T00:00:00Z");d=new Date(d.getTime()-((d.getUTCDay()+6)%7)*864e5);return d.toISOString().slice(0,10)}
+function fd(s){var p=s.split("-");return p[2]+"/"+p[1]}
+function weeks(L){var m={};L.forEach(function(r){var k=wkStart(r.date);(m[k]=m[k]||[]).push(r)});return Object.keys(m).sort().map(function(k){return{k:k,list:m[k]}})}
+function legend(items){return'<div class="lg">'+items.map(function(x){return'<span><b style="background:'+x[1]+'"></b>'+x[0]+'</span>'}).join("")+'</div>'}
+var NO='<div class="empty">Tiada data untuk penapis ini</div>';
+function hbars(id,entries,colorFn,fmt){
+  var mx=Math.max.apply(null,entries.map(function(e){return e[1]}).concat(1));
+  $(id).innerHTML=entries.every(function(e){return!e[1]})?NO:entries.map(function(e,i){return'<div class="row"><span>'+e[0]+'</span><span class="t"><i style="width:'+(e[1]/mx*100)+'%;background:'+colorFn(e[0],i)+'"></i></span><span class="n">'+fmt(e[1])+'</span></div>'}).join("");
+}
+function stacked(id,cats,seriesNames,colorFn,get){
+  var tot=cats.map(function(c){return seriesNames.reduce(function(s,n){return s+get(c,n)},0)});
+  var mx=Math.max.apply(null,tot.concat(1));
+  if(!tot.some(Boolean)){$(id).innerHTML=NO;return}
+  $(id).innerHTML=cats.map(function(c,i){return'<div class="row"><span>'+c+'</span><span class="t">'+seriesNames.map(function(n,j){var v=get(c,n);return v?'<i title="'+n+': '+v+'" style="width:'+(v/mx*100)+'%;background:'+colorFn(n,j)+'"></i>':""}).join("")+'</span><span class="n">'+tot[i]+'</span></div>'}).join("")+legend(seriesNames.map(function(n,j){return[n,colorFn(n,j)]}));
+}
+function donut(id,entries,colorFn,fmt){
+  var tot=sum(entries,function(e){return e[1]});
+  if(!tot){$(id).innerHTML=NO;return}
+  var C=2*Math.PI*60,off=0,arcs="";
+  entries.forEach(function(e,i){var len=e[1]/tot*C;if(len>0)arcs+='<circle cx="85" cy="85" r="60" fill="none" stroke="'+colorFn(e[0],i)+'" stroke-width="28" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 85 85)"><title>'+e[0]+': '+fmt(e[1])+'</title></circle>';off+=len});
+  $(id).innerHTML='<div class="donut"><svg viewBox="0 0 170 170" role="img" aria-label="Carta donat">'+arcs+'<text x="85" y="89" text-anchor="middle" style="font-size:16px;font-weight:600;fill:var(--tx)">'+fmt(tot)+'</text></svg><div class="dl">'+entries.map(function(e,i){return'<div><b style="display:inline-block;width:10px;height:10px;border-radius:2px;background:'+colorFn(e[0],i)+';margin-right:6px"></b>'+e[0]+': <b>'+fmt(e[1])+'</b> ('+Math.round(e[1]/tot*100)+'%)</div>'}).join("")+'</div></div>';
+}
+function columns(id,W,seriesNames,colorFn,get,fmt){
+  if(!W.length){$(id).innerHTML=NO;return}
+  var tot=W.map(function(w){return seriesNames.reduce(function(s,n){return s+get(w,n)},0)});
+  var mx=Math.max.apply(null,tot.concat(1));
+  $(id).innerHTML='<div class="cols">'+W.map(function(w,i){return'<div class="col"><em>'+fmt(tot[i])+'</em>'+seriesNames.slice().reverse().map(function(n){var v=get(w,n);var j=seriesNames.indexOf(n);return v?'<i title="'+n+': '+fmt(v)+'" style="height:'+(v/mx*140)+'px;background:'+colorFn(n,j)+'"></i>':""}).join("")+'</div>'}).join("")+'</div><div class="axis">'+W.map(function(w){return'<span title="Minggu bermula '+w.k+'">'+fd(w.k)+'</span>'}).join("")+'</div>'+(seriesNames.length>1?legend(seriesNames.map(function(n,j){return[n,colorFn(n,j)]})):"");
+}
+function line(id,W,vals,fmt){
+  if(!W.length){$(id).innerHTML=NO;return}
+  var mx=Math.max.apply(null,vals.concat(1)),w=640,h=200,px=40,n=W.length;
+  var X=function(i){return n===1?w/2:px+i*(w-px-10)/(n-1)},Y=function(v){return h-24-v/mx*(h-50)};
+  var pts=vals.map(function(v,i){return X(i)+","+Y(v)}).join(" ");
+  var grid=[0,.5,1].map(function(f){var y=Y(mx*f);return'<line x1="'+px+'" x2="'+(w-10)+'" y1="'+y+'" y2="'+y+'" stroke="var(--bd)"/><text x="'+(px-6)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(mx*f)+'</text>'}).join("");
+  $(id).innerHTML='<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:auto" role="img" aria-label="Graf garis">'+grid+'<polygon points="'+px+','+Y(0)+' '+pts+' '+X(n-1)+','+Y(0)+'" fill="var(--ac)" opacity=".12"/><polyline points="'+pts+'" fill="none" stroke="var(--ac)" stroke-width="2.5"/>'+vals.map(function(v,i){return'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4" fill="var(--ac)"><title>'+fd(W[i].k)+': '+fmt(v)+'</title></circle><text x="'+X(i)+'" y="'+(h-6)+'" text-anchor="middle">'+fd(W[i].k)+'</text>'}).join("")+'</svg>';
+}
+var cnt=function(x){return String(Math.round(x))},one=function(){return"var(--ac)"};
+var trc=function(n){return TC[n]},pal=function(n,i){return PAL[i%5]};
+function render(){
+  var f={dx:$("fDx").value,tr:$("fTr").value,vt:$("fVt").value,dr:$("fDr").value},a=$("fFrom").value,b=$("fTo").value;
+  var L=rows.filter(function(r){return(!f.dx||r.dx===f.dx)&&(!f.tr||r.tr===f.tr)&&(!f.vt||r.vt===f.vt)&&(!f.dr||r.dr===f.dr)&&(!a||r.date>=a)&&(!b||r.date<=b)});
+  var tot=sum(L,function(r){return r.cost}),W=weeks(L);
+  $("kN").textContent=L.length;$("kC").textContent=rm(tot);$("kA").textContent=rm(L.length?tot/L.length:0);
+  $("kR").textContent=L.filter(function(r){return r.tr==="Merah"}).length;
+  $("cT").textContent=rm(tot);$("cA").textContent=rm(L.length?tot/L.length:0);$("cM").textContent=rm(Math.max.apply(null,L.map(function(r){return r.cost}).concat(0)));
+  var gV=group(L,"vt",VN),gD=group(L,"dr",DR),gT=group(L,"tr",TRS);
+  var dxNames=DX.map(function(x){return x[0]}),gX=group(L,"dx",dxNames).filter(function(g){return g.c}).sort(function(p,q){return q.c-p.c});
+  // Ringkasan
+  columns("g-wk",W,["Pesakit"],one,function(w){return w.list.length},cnt);
+  hbars("g-dx",gX.slice(0,8).map(function(g){return[g.n,g.c]}),one,cnt);
+  $("cnt").textContent="("+L.length+" rekod)";
+  $("tb").innerHTML=L.length?L.slice().reverse().map(function(r){return"<tr><td>"+r.date.split("-").reverse().join("/")+"</td><td>"+r.id+"</td><td>"+r.name+"</td><td>"+r.age+"</td><td>"+r.dx+"</td><td>"+r.dr+"</td><td>"+r.vt+'</td><td><span class="tag" style="background:'+TC[r.tr]+'">'+r.tr+'</span></td><td class="c">'+r.cost.toLocaleString("ms-MY")+"</td></tr>"}).join(""):'<tr><td colspan="9" class="empty">Tiada pesakit sepadan. Cuba longgarkan penapis.</td></tr>';
+  // Jenis lawatan
+  donut("g-vt-donut",gV.map(function(g){return[g.n,g.c]}),pal,cnt);
+  hbars("g-vt-bar",gV.map(function(g){return[g.n,g.c]}),pal,cnt);
+  stacked("g-vt-tr",VN,TRS,trc,function(c,n){return L.filter(function(r){return r.vt===c&&r.tr===n}).length});
+  columns("g-vt-wk",W,VN,pal,function(w,n){return w.list.filter(function(r){return r.vt===n}).length},cnt);
+  // Doktor
+  hbars("g-dr-n",gD.map(function(g){return[g.n,g.c]}),pal,cnt);
+  hbars("g-dr-c",gD.map(function(g){return[g.n,g.cost]}),pal,rm);
+  stacked("g-dr-tr",DR,TRS,trc,function(c,n){return L.filter(function(r){return r.dr===c&&r.tr===n}).length});
+  stacked("g-dr-vt",DR,VN,pal,function(c,n){return L.filter(function(r){return r.dr===c&&r.vt===n}).length});
+  // Triage
+  donut("g-tr-donut",gT.map(function(g){return[g.n,g.c]}),trc,cnt);
+  hbars("g-tr-cost",gT.map(function(g){return[g.n,g.c?g.cost/g.c:0]}),trc,rm);
+  columns("g-tr-wk",W,TRS,trc,function(w,n){return w.list.filter(function(r){return r.tr===n}).length},cnt);
+  stacked("g-tr-dx",gX.map(function(g){return g.n}),TRS,trc,function(c,n){return L.filter(function(r){return r.dx===c&&r.tr===n}).length});
+  // Kos
+  line("g-c-wk",W,W.map(function(w){return sum(w.list,function(r){return r.cost})}),rm);
+  hbars("g-c-vt",gV.map(function(g){return[g.n,g.cost]}),pal,rm);
+  hbars("g-c-dx",gX.slice().sort(function(p,q){return q.cost-p.cost}).slice(0,8).map(function(g){return[g.n,g.cost]}),one,rm);
+  var bins=[["< RM 100",0,100],["RM 100–199",100,200],["RM 200–299",200,300],["RM 300–499",300,500],["RM 500+",500,1e9]];
+  hbars("g-c-hist",bins.map(function(x){return[x[0],L.filter(function(r){return r.cost>=x[1]&&r.cost<x[2]}).length]}),one,cnt);
+}
+function route(){
+  var h=(location.hash||"#ringkasan").slice(1);
+  if(!document.getElementById("p-"+h))h="ringkasan";
+  document.querySelectorAll(".page").forEach(function(p){p.hidden=p.id!=="p-"+h});
+  document.querySelectorAll("nav a").forEach(function(l){l.classList.toggle("on",l.getAttribute("href")==="#"+h)});
+  window.scrollTo(0,0);
+}
+["fDx","fTr","fVt","fDr","fFrom","fTo"].forEach(function(i){$(i).addEventListener("change",render)});
+$("reset").addEventListener("click",function(){["fDx","fTr","fVt","fDr"].forEach(function(i){$(i).value=""});$("fFrom").value="2026-10-01";$("fTo").value="2026-11-30";render()});
+var vb=document.querySelectorAll(".vt button");
+function setV(m){document.body.classList.toggle("mv",m==="m");vb.forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===m)})}
+vb.forEach(function(b){b.addEventListener("click",function(){setV(b.getAttribute("data-v"))})});
+$("ftog").addEventListener("click",function(){var c=$("filters").classList.toggle("closed");$("ftog").textContent=c?"Tunjuk penapis":"Sembunyi penapis"});
+window.addEventListener("hashchange",route);
+render();route();
+})();
+</script>
+</body>
+</html>
